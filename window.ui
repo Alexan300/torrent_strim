@@ -1,0 +1,1681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TorrentStudio</class>
+ <widget class="QMainWindow" name="TorrentStudio">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>🎬 Торрент Студия</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #1f2937;
+    color: white;
+}
+QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+}
+QPushButton {
+    background-color: #374151;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+}
+QPushButton:pressed {
+    background-color: #2563eb;
+}
+QLabel {
+    color: white;
+}
+QComboBox {
+    background-color: #4b5563;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+    padding: 8px;
+}
+QComboBox::drop-down {
+    border: none;
+}
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+}
+QTextEdit {
+    background-color: #4b5563;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+}
+QLineEdit {
+    background-color: #4b5563;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+    padding: 8px;
+}
+QProgressBar {
+    background-color: #4b5563;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+    text-align: center;
+}
+QProgressBar::chunk {
+    background-color: #22c55e;
+    border-radius: 5px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="leftPanel">
+      <property name="minimumSize">
+       <size>
+        <width>280</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>280</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="leftLayout">
+       <property name="spacing">
+        <number>15</number>
+       </property>
+       <property name="leftMargin">
+        <number>15</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>15</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="logoLabel">
+         <property name="text">
+          <string>🎬 Торрент Студия</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: #3b82f6;
+    padding: 10px;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="line">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Sunken</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QFrame {
+    background-color: #6b7280;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnCreate">
+         <property name="text">
+          <string>📁 СОЗДАНИЕ ▼</string>
+         </property>
+         <property name="minimumHeight">
+          <number>45</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSeeds">
+         <property name="text">
+          <string>📤 РАЗДАЧИ ▼</string>
+         </property>
+         <property name="minimumHeight">
+          <number>45</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSearch">
+         <property name="text">
+          <string>🔍 ПОИСК ▼</string>
+         </property>
+         <property name="minimumHeight">
+          <number>45</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSettings">
+         <property name="text">
+          <string>⚙️ НАСТРОЙКИ ▼</string>
+         </property>
+         <property name="minimumHeight">
+          <number>45</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnStats">
+         <property name="text">
+          <string>📊 СТАТИСТИКА</string>
+         </property>
+         <property name="minimumHeight">
+          <number>45</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: left;
+}
+QPushButton:hover {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="statusLabel">
+         <property name="text">
+          <string>🟢 Готов к работе</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel {
+    color: #22c55e;
+    font-size: 12px;
+}</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="styleSheet">
+       <string notr="true">QStackedWidget {
+    background-color: #1f2937;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+}</string>
+      </property>
+      <widget class="QWidget" name="pageCreate">
+       <layout class="QVBoxLayout" name="createLayout">
+        <property name="spacing">
+         <number>20</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="createTitle">
+          <property name="text">
+           <string>🎥 СОЗДАНИЕ ТОРРЕНТА</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="fileFrame">
+          <property name="styleSheet">
+           <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+          </property>
+          <layout class="QVBoxLayout" name="fileLayout">
+           <item>
+            <widget class="QLabel" name="fileLabel">
+             <property name="text">
+              <string>📁 ВЫБОР ФАЙЛА</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="fileSelectLayout">
+             <item>
+              <widget class="QLineEdit" name="filePathEdit">
+               <property name="placeholderText">
+                <string>Выберите видео файл...</string>
+               </property>
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnSelectFile">
+               <property name="text">
+                <string>📁 Выбрать</string>
+               </property>
+               <property name="minimumWidth">
+                <number>100</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="fileInfoLabel">
+             <property name="text">
+              <string>Файл не выбран</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel {
+    color: #9ca3af;
+    font-size: 12px;
+}</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="metaFrame">
+          <property name="styleSheet">
+           <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+          </property>
+          <layout class="QVBoxLayout" name="metaLayout">
+           <item>
+            <widget class="QLabel" name="metaLabel">
+             <property name="text">
+              <string>📝 МЕТА-ДАННЫЕ</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="metaFormLayout">
+             <property name="horizontalSpacing">
+              <number>15</number>
+             </property>
+             <property name="verticalSpacing">
+              <number>10</number>
+             </property>
+             <item row="0" column="0">
+              <widget class="QLabel" name="titleLabel">
+               <property name="text">
+                <string>Название:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="titleEdit">
+               <property name="placeholderText">
+                <string>Введите название видео...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="authorLabel">
+               <property name="text">
+                <string>Автор:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="authorEdit">
+               <property name="text">
+                <string>Саша</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="hashtagsLabel">
+               <property name="text">
+                <string>Хэштеги:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="hashtagsEdit">
+               <property name="placeholderText">
+                <string>#юмор #видео #саша</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="descriptionLabel">
+               <property name="text">
+                <string>Описание:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QTextEdit" name="descriptionEdit">
+               <property name="maximumHeight">
+                <number>80</number>
+               </property>
+               <property name="placeholderText">
+                <string>Описание видео...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="createButtonsLayout">
+          <item>
+           <widget class="QPushButton" name="btnCreateTorrent">
+            <property name="text">
+             <string>🎬 СОЗДАТЬ И РАЗДАВАТЬ</string>
+            </property>
+            <property name="minimumHeight">
+             <number>50</number>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #16a34a;
+}
+QPushButton:pressed {
+    background-color: #15803d;
+}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCreateOnly">
+            <property name="text">
+             <string>📄 СОЗДАТЬ ТОЛЬКО ТОРРЕНТ</string>
+            </property>
+            <property name="minimumHeight">
+             <number>50</number>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QPushButton {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #2563eb;
+}
+QPushButton:pressed {
+    background-color: #1d4ed8;
+}</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+             <widget class="QWidget" name="pageSeeds">
+        <layout class="QVBoxLayout" name="seedsLayout">
+         <property name="spacing">
+          <number>20</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="seedsHeaderLayout">
+           <item>
+            <widget class="QLabel" name="seedsTitle">
+             <property name="text">
+              <string>📤 УПРАВЛЕНИЕ РАЗДАЧАМИ</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRefreshSeeds">
+             <property name="text">
+              <string>🔄 Обновить</string>
+             </property>
+             <property name="minimumWidth">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTabWidget" name="seedsTabWidget">
+           <property name="styleSheet">
+            <string notr="true">QTabWidget::pane {
+    border: 1px solid #4b5563;
+    background-color: #374151;
+    border-radius: 8px;
+}
+QTabBar::tab {
+    background-color: #4b5563;
+    color: white;
+    padding: 10px 20px;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+QTabBar::tab:selected {
+    background-color: #3b82f6;
+}
+QTabBar::tab:hover {
+    background-color: #6b7280;
+}</string>
+           </property>
+           <widget class="QWidget" name="activeSeedsTab">
+            <attribute name="title">
+             <string>🟢 Активные раздачи</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="activeSeedsLayout">
+             <item>
+              <widget class="QTableWidget" name="activeSeedsTable">
+               <property name="styleSheet">
+                <string notr="true">QTableWidget {
+    background-color: #374151;
+    color: white;
+    gridline-color: #4b5563;
+    border: none;
+}
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #4b5563;
+}
+QTableWidget::item:selected {
+    background-color: #3b82f6;
+}
+QHeaderView::section {
+    background-color: #4b5563;
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+}</string>
+               </property>
+               <column>
+                <property name="text">
+                 <string>Название</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Размер</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Скорость ↑</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Пиры ↑/↓</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Прогресс</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Действия</string>
+                </property>
+               </column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="inactiveSeedsTab">
+            <attribute name="title">
+             <string>⚫ Неактивные раздачи</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="inactiveSeedsLayout">
+             <item>
+              <widget class="QTableWidget" name="inactiveSeedsTable">
+               <property name="styleSheet">
+                <string notr="true">QTableWidget {
+    background-color: #374151;
+    color: white;
+    gridline-color: #4b5563;
+    border: none;
+}
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #4b5563;
+}
+QTableWidget::item:selected {
+    background-color: #3b82f6;
+}
+QHeaderView::section {
+    background-color: #4b5563;
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+}</string>
+               </property>
+               <column>
+                <property name="text">
+                 <string>Название</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Размер</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Статус</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Последняя активность</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Действия</string>
+                </property>
+               </column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+             <widget class="QWidget" name="pageSearch">
+        <layout class="QVBoxLayout" name="searchLayout">
+         <property name="spacing">
+          <number>20</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="searchTitle">
+           <property name="text">
+            <string>🔍 ПОИСК ВИДЕО</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="searchFiltersFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="searchFiltersLayout">
+            <item>
+             <widget class="QLabel" name="filtersLabel">
+              <property name="text">
+               <string>🔍 ПАРАМЕТРЫ ПОИСКА</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QFormLayout" name="searchFormLayout">
+              <property name="horizontalSpacing">
+               <number>15</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="searchQueryLabel">
+                <property name="text">
+                 <string>Поисковый запрос:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="searchQueryEdit">
+                <property name="placeholderText">
+                 <string>Введите название, автора или хэштег...</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="searchAuthorLabel">
+                <property name="text">
+                 <string>Автор:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="searchAuthorEdit">
+                <property name="placeholderText">
+                 <string>Например: Саша</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="searchHashtagsLabel">
+                <property name="text">
+                 <string>Хэштеги:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="searchHashtagsEdit">
+                <property name="placeholderText">
+                 <string>Например: #юмор #видео</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="searchButtonsLayout">
+              <item>
+               <widget class="QPushButton" name="btnSearch">
+                <property name="text">
+                 <string>🔍 НАЙТИ ВИДЕО</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>40</number>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #16a34a;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnClearSearch">
+                <property name="text">
+                 <string>🗑️ ОЧИСТИТЬ</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>40</number>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #dc2626;
+}</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="searchResultsFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="searchResultsLayout">
+            <item>
+             <widget class="QLabel" name="resultsLabel">
+              <property name="text">
+               <string>📋 РЕЗУЛЬТАТЫ ПОИСКА</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="searchResultsTable">
+              <property name="styleSheet">
+               <string notr="true">QTableWidget {
+    background-color: #374151;
+    color: white;
+    gridline-color: #4b5563;
+    border: none;
+}
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #4b5563;
+}
+QTableWidget::item:selected {
+    background-color: #3b82f6;
+}
+QHeaderView::section {
+    background-color: #4b5563;
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+}</string>
+              </property>
+              <column>
+               <property name="text">
+                <string>Название</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Автор</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Размер</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Хэштеги</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Описание</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Действия</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+             <widget class="QWidget" name="pageSettings">
+        <layout class="QVBoxLayout" name="settingsLayout">
+         <property name="spacing">
+          <number>20</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="settingsTitle">
+           <property name="text">
+            <string>⚙️ НАСТРОЙКИ ТОРРЕНТА</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="networkSettingsFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="networkSettingsLayout">
+            <item>
+             <widget class="QLabel" name="networkSettingsLabel">
+              <property name="text">
+               <string>🌐 СЕТЕВЫЕ НАСТРОЙКИ</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QFormLayout" name="networkFormLayout">
+              <property name="horizontalSpacing">
+               <number>15</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="listenPortLabel">
+                <property name="text">
+                 <string>Порт для входящих соединений:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QSpinBox" name="listenPortSpinBox">
+                <property name="minimum">
+                 <number>1024</number>
+                </property>
+                <property name="maximum">
+                 <number>65535</number>
+                </property>
+                <property name="value">
+                 <number>6881</number>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QSpinBox {
+    background-color: #4b5563;
+    color: white;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+    padding: 8px;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="maxConnectionsLabel">
+                <property name="text">
+                 <string>Максимум соединений:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QSpinBox" name="maxConnectionsSpinBox">
+                <property name="minimum">
+                 <number>10</number>
+                </property>
+                <property name="maximum">
+                 <number>1000</number>
+                </property>
+                <property name="value">
+                 <number>200</number>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="uploadLimitLabel">
+                <property name="text">
+                 <string>Лимит загрузки (KB/s):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QSpinBox" name="uploadLimitSpinBox">
+                <property name="minimum">
+                 <number>0</number>
+                </property>
+                <property name="maximum">
+                 <number>10000</number>
+                </property>
+                <property name="value">
+                 <number>0</number>
+                </property>
+                <property name="suffix">
+                 <string> KB/s</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="downloadLimitLabel">
+                <property name="text">
+                 <string>Лимит скачивания (KB/s):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QSpinBox" name="downloadLimitSpinBox">
+                <property name="minimum">
+                 <number>0</number>
+                </property>
+                <property name="maximum">
+                 <number>10000</number>
+                </property>
+                <property name="value">
+                 <number>0</number>
+                </property>
+                <property name="suffix">
+                 <string> KB/s</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="dhtSettingsFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="dhtSettingsLayout">
+            <item>
+             <widget class="QLabel" name="dhtSettingsLabel">
+              <property name="text">
+               <string>🔗 НАСТРОЙКИ DHT</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QFormLayout" name="dhtFormLayout">
+              <property name="horizontalSpacing">
+               <number>15</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>10</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="dhtEnabledLabel">
+                <property name="text">
+                 <string>Включить DHT:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QCheckBox" name="dhtEnabledCheckBox">
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QCheckBox {
+    color: white;
+    spacing: 8px;
+}
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #6b7280;
+    border-radius: 4px;
+    background-color: #4b5563;
+}
+QCheckBox::indicator:checked {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="dhtPortLabel">
+                <property name="text">
+                 <string>DHT порт:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QSpinBox" name="dhtPortSpinBox">
+                <property name="minimum">
+                 <number>1024</number>
+                </property>
+                <property name="maximum">
+                 <number>65535</number>
+                </property>
+                <property name="value">
+                 <number>6882</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="settingsButtonsLayout">
+           <item>
+            <widget class="QPushButton" name="btnSaveSettings">
+             <property name="text">
+              <string>💾 СОХРАНИТЬ НАСТРОЙКИ</string>
+             </property>
+             <property name="minimumHeight">
+              <number>45</number>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #16a34a;
+}</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnResetSettings">
+             <property name="text">
+              <string>🔄 СБРОСИТЬ</string>
+             </property>
+             <property name="minimumHeight">
+              <number>45</number>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #f59e0b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #d97706;
+}</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+             <widget class="QWidget" name="pageStats">
+        <layout class="QVBoxLayout" name="statsLayout">
+         <property name="spacing">
+          <number>20</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="statsTitle">
+           <property name="text">
+            <string>📊 СТАТИСТИКА ВИДЕО</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+}</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="overallStatsFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="overallStatsLayout">
+            <item>
+             <widget class="QLabel" name="overallStatsLabel">
+              <property name="text">
+               <string>📈 ОБЩАЯ СТАТИСТИКА</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QGridLayout" name="overallStatsGrid">
+              <property name="horizontalSpacing">
+               <number>20</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>15</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="totalVideosLabel">
+                <property name="text">
+                 <string>Всего видео файлов:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLabel" name="totalVideosValue">
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLabel {
+    color: #3b82f6;
+    font-weight: bold;
+    font-size: 18px;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="totalDownloadsLabel">
+                <property name="text">
+                 <string>Общее количество скачиваний:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QLabel" name="totalDownloadsValue">
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLabel {
+    color: #22c55e;
+    font-weight: bold;
+    font-size: 18px;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="totalLikesLabel">
+                <property name="text">
+                 <string>Общее количество лайков:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLabel" name="totalLikesValue">
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLabel {
+    color: #22c55e;
+    font-weight: bold;
+    font-size: 18px;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="totalDislikesLabel">
+                <property name="text">
+                 <string>Общее количество дизлайков:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="3">
+               <widget class="QLabel" name="totalDislikesValue">
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLabel {
+    color: #ef4444;
+    font-weight: bold;
+    font-size: 18px;
+}</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="videoStatsFrame">
+           <property name="styleSheet">
+            <string notr="true">QFrame {
+    background-color: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    padding: 15px;
+}</string>
+           </property>
+           <layout class="QVBoxLayout" name="videoStatsLayout">
+            <item>
+             <widget class="QLabel" name="videoStatsLabel">
+              <property name="text">
+               <string>🎬 СТАТИСТИКА ПО ВИДЕО</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+}</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="videoStatsTable">
+              <property name="styleSheet">
+               <string notr="true">QTableWidget {
+    background-color: #374151;
+    color: white;
+    gridline-color: #4b5563;
+    border: none;
+}
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #4b5563;
+}
+QTableWidget::item:selected {
+    background-color: #3b82f6;
+}
+QHeaderView::section {
+    background-color: #4b5563;
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+}</string>
+              </property>
+              <column>
+               <property name="text">
+                <string>Название видео</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Автор</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Скачиваний</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>👍 Лайки</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>👎 Дизлайки</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Рейтинг</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Действия</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="statsButtonsLayout">
+           <item>
+            <widget class="QPushButton" name="btnRefreshStats">
+             <property name="text">
+              <string>🔄 ОБНОВИТЬ СТАТИСТИКУ</string>
+             </property>
+             <property name="minimumHeight">
+              <number>45</number>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #2563eb;
+}</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnExportStats">
+             <property name="text">
+              <string>📊 ЭКСПОРТ В CSV</string>
+             </property>
+             <property name="minimumHeight">
+              <number>45</number>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #16a34a;
+}</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Помощь</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>О программе</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

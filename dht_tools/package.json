@@ -1,0 +1,25 @@
+{
+  "name": "dht-tools",
+  "version": "1.0.0",
+  "description": "DHT tools for torrent metadata",
+  "main": "dht_put.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bittorrent-dht": "^10.0.0",
+    "bencode": "^2.0.2",
+    "tweetnacl": "^1.0.3"
+  },
+  "keywords": [
+    "dht",
+    "bittorrent",
+    "torrent",
+    "metadata"
+  ],
+  "author": "Александр Сергеевич",
+  "license": "MIT"
+}
+
+
+
